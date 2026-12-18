@@ -1,0 +1,54 @@
+version: 2
+seeds:
+  - name: retail_orders
+    description: Raw retail orders sample data, 200 rows, synthetic.
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+models:
+  - name: stg_retail_orders
+    description: Cleaned orders, one row per order.
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests: [not_null]
+      - name: channel
+        tests:
+          - accepted_values:
+              values: ['store', 'online', 'mobile_app']
+      - name: is_returned
+        tests:
+          - accepted_values:
+              values: [0, 1]
+      - name: store_city
+        tests:
+          - accepted_values:
+              values: ['Austin', 'Dallas', 'Fort Worth', 'Houston', 'San Antonio']
+  - name: dim_customers
+    description: One row per customer.
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: net_sales
+        tests: [not_null]
+  - name: fct_orders
+    description: Order fact table.
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+  - name: agg_sales_by_city
+    description: Sales aggregated by store city.
+    columns:
+      - name: store_city
+        tests: [unique, not_null]
+  - name: agg_sales_by_month
+    description: Sales aggregated by order month.
+    columns:
+      - name: order_month
+        tests: [unique, not_null]
