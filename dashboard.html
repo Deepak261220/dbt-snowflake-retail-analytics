@@ -1,0 +1,19 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>dbt Snowflake Retail Analytics Dashboard</title>
+<style>body{font-family:Arial,sans-serif;margin:32px;background:#f6f8fa;color:#14213d}h1{margin-bottom:4px}.sub{color:#555}
+.cards{display:flex;gap:16px;flex-wrap:wrap;margin:20px 0}.card{background:#fff;border-radius:10px;padding:18px;min-width:160px;box-shadow:0 1px 4px #0002}
+.card b{font-size:26px;display:block}.card span{color:#555}table{background:#fff;border-collapse:collapse;margin:12px 0 28px}
+td,th{border:1px solid #ddd;padding:8px 14px;text-align:left}.bar-row{display:flex;align-items:center;gap:10px;margin:6px 0}
+.bar-row span{width:110px}.bar{background:#29b5e8;height:20px;border-radius:4px;min-width:4px}</style></head><body>
+<h1>dbt + Snowflake Retail Analytics</h1><p class='sub'>Synthetic sample data - 200 orders - validated with dbt seed, run, and 19 tests on DuckDB. Snowflake target ready in profiles.yml.example.</p>
+<div class='cards'>
+<div class='card'><b>200</b><span>Total orders</span></div>
+<div class='card'><b>$34,565.00</b><span>Gross sales</span></div>
+<div class='card'><b>$30,105.60</b><span>Net sales</span></div>
+<div class='card'><b>23</b><span>Returned orders</span></div>
+<div class='card'><b>102</b><span>Customers</span></div>
+<div class='card'><b>440</b><span>Units sold net</span></div></div>
+<h2>Net sales by city</h2><div class='bar-row'><span>San Antonio</span><div class='bar' style='width:100.0%'></div><b>$10,489</b></div><div class='bar-row'><span>Houston</span><div class='bar' style='width:64.2%'></div><b>$6,729</b></div><div class='bar-row'><span>Fort Worth</span><div class='bar' style='width:52.6%'></div><b>$5,519</b></div><div class='bar-row'><span>Austin</span><div class='bar' style='width:39.4%'></div><b>$4,129</b></div><div class='bar-row'><span>Dallas</span><div class='bar' style='width:30.9%'></div><b>$3,239</b></div>
+<table><tr><th>City</th><th>Orders</th><th>Net sales</th></tr><tr><td>San Antonio</td><td>59</td><td>$10,488.69</td></tr><tr><td>Houston</td><td>35</td><td>$6,729.15</td></tr><tr><td>Fort Worth</td><td>48</td><td>$5,519.00</td></tr><tr><td>Austin</td><td>32</td><td>$4,129.32</td></tr><tr><td>Dallas</td><td>26</td><td>$3,239.44</td></tr></table>
+<h2>Net sales by month</h2>
+<table><tr><th>Month</th><th>Orders</th><th>Net sales</th></tr><tr><td>2025-01</td><td>8</td><td>$749.86</td></tr><tr><td>2025-02</td><td>14</td><td>$1,779.69</td></tr><tr><td>2025-03</td><td>15</td><td>$2,459.64</td></tr><tr><td>2025-04</td><td>12</td><td>$2,189.75</td></tr><tr><td>2025-05</td><td>12</td><td>$1,459.71</td></tr><tr><td>2025-06</td><td>28</td><td>$4,589.30</td></tr><tr><td>2025-07</td><td>25</td><td>$4,059.51</td></tr><tr><td>2025-08</td><td>18</td><td>$2,679.55</td></tr><tr><td>2025-09</td><td>13</td><td>$1,949.74</td></tr><tr><td>2025-10</td><td>24</td><td>$2,839.54</td></tr><tr><td>2025-11</td><td>12</td><td>$1,339.77</td></tr><tr><td>2025-12</td><td>19</td><td>$4,009.54</td></tr></table>
+</body></html>
